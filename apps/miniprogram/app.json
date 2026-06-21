@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/tasks/tasks",
+    "pages/messages/messages",
+    "pages/me/me",
+    "pages/apply/apply",
+    "pages/records/records",
+    "pages/pending/pending",
+    "pages/pass/pass",
+    "pages/scan/scan",
+    "pages/checkins/checkins",
+    "pages/repair/repair",
+    "pages/patrol/patrol"
+  ],
+  "usingComponents": {
+    "login-sheet": "/components/login-sheet/login-sheet"
+  },
+  "window": {
+    "navigationBarTitleText": "智慧星物业",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#9aa3ad",
+    "selectedColor": "#1677ff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/icons/tab-home.png",
+        "selectedIconPath": "assets/icons/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "任务",
+        "iconPath": "assets/icons/tab-tasks.png",
+        "selectedIconPath": "assets/icons/tab-tasks-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/icons/tab-messages.png",
+        "selectedIconPath": "assets/icons/tab-messages-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/icons/tab-me.png",
+        "selectedIconPath": "assets/icons/tab-me-active.png"
+      }
+    ]
+  }
+}

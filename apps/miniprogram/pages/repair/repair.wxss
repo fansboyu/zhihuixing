@@ -1,0 +1,116 @@
+.repair-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.repair-stat-card {
+  min-height: 160rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(31, 41, 51, 0.08);
+}
+
+.repair-stat-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.repair-stat-label {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.repair-stat-value {
+  margin-top: 10rpx;
+  color: #1677ff;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.repair-stat-value.warning {
+  color: #f97316;
+}
+
+.repair-stat-value.success {
+  color: #16a34a;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 22rpx 8rpx;
+  color: #596675;
+  font-size: 27rpx;
+}
+
+.repair-card {
+  padding: 26rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(31, 41, 51, 0.08);
+}
+
+.repair-card-head,
+.repair-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.repair-card-head {
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.repair-icon {
+  width: 58rpx;
+  height: 58rpx;
+  margin-right: 18rpx;
+}
+
+.repair-title {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.repair-line {
+  margin-top: 12rpx;
+  color: #596675;
+  font-size: 26rpx;
+}
+
+.flow-steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 34rpx 0;
+}
+
+.flow-step {
+  flex: 1;
+  text-align: center;
+  color: #9aa3ad;
+}
+
+.flow-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #eef1f5;
+  font-weight: 800;
+}
+
+.flow-step.active .flow-dot {
+  color: #fff;
+  background: #f97316;
+}
+
+.flow-label {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+}

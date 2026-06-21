@@ -1,0 +1,67 @@
+.login-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.login-panel {
+  width: 100%;
+  padding: 20rpx 36rpx 52rpx;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 28rpx 28rpx 0 0;
+  box-shadow: 0 -16rpx 46rpx rgba(15, 23, 42, 0.18);
+}
+
+.login-grabber {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 0 auto 30rpx;
+  border-radius: 999rpx;
+  background: #d7dee8;
+}
+
+.login-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.login-desc {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.phone-button,
+.dev-button {
+  height: 96rpx;
+  margin-top: 30rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 96rpx;
+}
+
+.phone-button {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1677ff, #19c37d);
+}
+
+.dev-button {
+  color: #1677ff;
+  background: #eef6ff;
+}
+
+.privacy-text {
+  margin-top: 22rpx;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #94a3b8;
+}

@@ -1,0 +1,615 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  super_admin
+  property_admin
+  company_staff
+  receptionist
+  guard
+  maintenance_supervisor
+  maintenance_worker
+}
+
+enum EntityStatus {
+  active
+  disabled
+}
+
+enum VisitorApplicationStatus {
+  pending
+  approved
+  rejected
+  cancelled
+  expired
+  checked_in
+}
+
+enum VisitorPassStatus {
+  active
+  used
+  expired
+  revoked
+}
+
+enum ApprovalAction {
+  approve
+  reject
+  cancel
+  expire
+}
+
+enum RepairOrderStatus {
+  submitted
+  dispatching
+  assigned
+  accepted
+  in_progress
+  completed
+  confirmed
+  cancelled
+  rejected
+}
+
+enum RepairPriority {
+  low
+  normal
+  urgent
+}
+
+enum RepairAssignmentAction {
+  assign
+  reassign
+  accept
+  start
+  complete
+  confirm
+  reject
+  cancel
+}
+
+enum PatrolRouteMode {
+  fixed
+  random
+}
+
+enum PatrolPlanFrequency {
+  once
+  daily
+  weekly
+  monthly
+}
+
+enum PatrolTaskStatus {
+  pending
+  in_progress
+  completed
+  missed
+  timeout
+  cancelled
+}
+
+enum PatrolRecordResult {
+  normal
+  abnormal
+  skipped
+}
+
+model Property {
+  id        String       @id @default(uuid())
+  name      String
+  address   String?
+  status    EntityStatus @default(active)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  companies    Company[]
+  buildings    Building[]
+  visitAreas   VisitArea[]
+  users        User[]
+  applications VisitorApplication[]
+  repairOrders RepairOrder[]
+  patrolPoints PatrolPoint[]
+  patrolRoutes PatrolRoute[]
+  patrolPlans  PatrolPlan[]
+  spaceUnits   SpaceUnit[]
+  notifications Notification[]
+
+  @@map("properties")
+}
+
+model Building {
+  id         String       @id @default(uuid())
+  propertyId String       @map("property_id")
+  name       String
+  address    String?
+  status     EntityStatus @default(active)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  property   Property    @relation(fields: [propertyId], references: [id])
+  floors     Floor[]
+  visitAreas VisitArea[]
+  spaceUnits SpaceUnit[]
+
+  @@index([propertyId])
+  @@map("buildings")
+}
+
+model Floor {
+  id         String       @id @default(uuid())
+  buildingId String       @map("building_id")
+  name       String
+  sortOrder  Int          @default(0) @map("sort_order")
+  status     EntityStatus @default(active)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  building   Building    @relation(fields: [buildingId], references: [id])
+  visitAreas VisitArea[]
+  spaceUnits SpaceUnit[]
+
+  @@index([buildingId])
+  @@map("floors")
+}
+
+model SpaceUnit {
+  id         String       @id @default(uuid())
+  propertyId String       @map("property_id")
+  buildingId String?      @map("building_id")
+  floorId    String?      @map("floor_id")
+  companyId  String?      @map("company_id")
+  name       String
+  roomNo     String?      @map("room_no")
+  status     EntityStatus @default(active)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  building Building? @relation(fields: [buildingId], references: [id])
+  floor    Floor?    @relation(fields: [floorId], references: [id])
+  property Property  @relation(fields: [propertyId], references: [id])
+  company  Company?  @relation(fields: [companyId], references: [id])
+
+  @@index([propertyId])
+  @@index([companyId])
+  @@map("space_units")
+}
+
+model Company {
+  id         String       @id @default(uuid())
+  propertyId String       @map("property_id")
+  name       String
+  floor      String?
+  roomNo     String?      @map("room_no")
+  status     EntityStatus @default(active)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  property     Property          @relation(fields: [propertyId], references: [id])
+  users        User[]
+  approvers    CompanyApprover[]
+  spaceUnits   SpaceUnit[]
+  applications VisitorApplication[] @relation("HostCompany")
+  repairOrders RepairOrder[]
+
+  @@index([propertyId])
+  @@map("companies")
+}
+
+model VisitArea {
+  id          String       @id @default(uuid())
+  propertyId  String       @map("property_id")
+  buildingId  String?      @map("building_id")
+  floorId     String?      @map("floor_id")
+  name        String
+  floor       String?
+  description String?
+  status      EntityStatus @default(active)
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  property     Property             @relation(fields: [propertyId], references: [id])
+  building     Building?            @relation(fields: [buildingId], references: [id])
+  floorRef     Floor?               @relation(fields: [floorId], references: [id])
+  applications VisitorApplication[]
+  repairOrders RepairOrder[]
+
+  @@index([propertyId])
+  @@index([buildingId])
+  @@map("visit_areas")
+}
+
+model User {
+  id         String       @id @default(uuid())
+  openid     String?      @unique
+  phone      String       @unique
+  nickname   String?
+  avatarUrl  String?      @map("avatar_url")
+  role       UserRole     @default(company_staff)
+  propertyId String?      @map("property_id")
+  companyId  String?      @map("company_id")
+  status     EntityStatus @default(active)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  property             Property?            @relation(fields: [propertyId], references: [id])
+  company              Company?             @relation(fields: [companyId], references: [id])
+  approverCompanies    CompanyApprover[]
+  applications         VisitorApplication[] @relation("Applicant")
+  approvedApplications VisitorApplication[] @relation("ApprovedBy")
+  rejectedApplications VisitorApplication[] @relation("RejectedBy")
+  passesUsed           VisitorPass[]        @relation("PassUsedBy")
+  checkins             VisitorCheckin[]
+  approvalLogs         ApprovalLog[]
+  repairRequests       RepairOrder[]          @relation("RepairRequester")
+  repairAssigned       RepairOrder[]          @relation("RepairAssignedTo")
+  repairSupervised     RepairOrder[]          @relation("RepairSupervisor")
+  repairAssignmentsMade RepairOrderAssignment[] @relation("RepairAssignedBy")
+  repairAssignmentsReceived RepairOrderAssignment[] @relation("RepairAssignedTo")
+  repairLogs           RepairOrderLog[]
+  assignedPatrolPlans  PatrolPlan[]
+  patrolTasks          PatrolTask[]
+  patrolRecords        PatrolRecord[]
+  notifications        Notification[]
+
+  @@index([propertyId])
+  @@index([companyId])
+  @@map("users")
+}
+
+model CompanyApprover {
+  id        String       @id @default(uuid())
+  companyId String       @map("company_id")
+  userId    String       @map("user_id")
+  status    EntityStatus @default(active)
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, userId])
+  @@index([userId])
+  @@map("company_approvers")
+}
+
+model VisitorApplication {
+  id                 String                   @id @default(uuid())
+  propertyId         String                   @map("property_id")
+  applicantUserId    String                   @map("applicant_user_id")
+  visitorName        String                   @map("visitor_name")
+  visitorPhone       String                   @map("visitor_phone")
+  visitorCompanyName String?                  @map("visitor_company_name")
+  hostName           String                   @map("host_name")
+  hostPhone          String?                  @map("host_phone")
+  hostCompanyId      String                   @map("host_company_id")
+  visitAreaId        String?                  @map("visit_area_id")
+  visitPlaceText     String                   @map("visit_place_text")
+  visitStartTime     DateTime                 @map("visit_start_time")
+  visitEndTime       DateTime                 @map("visit_end_time")
+  visitReason        String?                  @map("visit_reason")
+  status             VisitorApplicationStatus @default(pending)
+  approvedById       String?                  @map("approved_by_id")
+  approvedAt         DateTime?                @map("approved_at")
+  rejectedById       String?                  @map("rejected_by_id")
+  rejectedAt         DateTime?                @map("rejected_at")
+  rejectReason       String?                  @map("reject_reason")
+  checkedInAt        DateTime?                @map("checked_in_at")
+  createdAt          DateTime                 @default(now()) @map("created_at")
+  updatedAt          DateTime                 @updatedAt @map("updated_at")
+
+  property    Property     @relation(fields: [propertyId], references: [id])
+  applicant   User         @relation("Applicant", fields: [applicantUserId], references: [id])
+  hostCompany Company      @relation("HostCompany", fields: [hostCompanyId], references: [id])
+  visitArea   VisitArea?   @relation(fields: [visitAreaId], references: [id])
+  approvedBy  User?        @relation("ApprovedBy", fields: [approvedById], references: [id])
+  rejectedBy  User?        @relation("RejectedBy", fields: [rejectedById], references: [id])
+  passes      VisitorPass[]
+  checkins    VisitorCheckin[]
+  approvalLogs ApprovalLog[]
+
+  @@index([propertyId, status])
+  @@index([hostCompanyId, status])
+  @@index([applicantUserId])
+  @@map("visitor_applications")
+}
+
+model VisitorPass {
+  id            String            @id @default(uuid())
+  applicationId String            @map("application_id")
+  token         String            @unique
+  qrCodeDataUrl String?           @map("qr_code_data_url") @db.Text
+  validFrom     DateTime          @map("valid_from")
+  validUntil    DateTime          @map("valid_until")
+  usedAt        DateTime?         @map("used_at")
+  usedById      String?           @map("used_by_id")
+  status        VisitorPassStatus @default(active)
+  createdAt     DateTime          @default(now()) @map("created_at")
+
+  application VisitorApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  usedBy      User?              @relation("PassUsedBy", fields: [usedById], references: [id])
+  checkins    VisitorCheckin[]
+
+  @@index([applicationId])
+  @@index([status])
+  @@map("visitor_passes")
+}
+
+model VisitorCheckin {
+  id            String   @id @default(uuid())
+  applicationId String   @map("application_id")
+  passId        String   @map("pass_id")
+  checkedById   String   @map("checked_by_id")
+  checkedAt     DateTime @default(now()) @map("checked_at")
+  location      String?
+  remark        String?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  application VisitorApplication @relation(fields: [applicationId], references: [id])
+  pass        VisitorPass        @relation(fields: [passId], references: [id])
+  checkedBy   User               @relation(fields: [checkedById], references: [id])
+
+  @@index([applicationId])
+  @@index([checkedById])
+  @@map("visitor_checkins")
+}
+
+model ApprovalLog {
+  id            String         @id @default(uuid())
+  applicationId String         @map("application_id")
+  operatorId    String         @map("operator_id")
+  action        ApprovalAction
+  beforeStatus  String         @map("before_status")
+  afterStatus   String         @map("after_status")
+  remark        String?
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  application VisitorApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  operator    User               @relation(fields: [operatorId], references: [id])
+
+  @@index([applicationId])
+  @@index([operatorId])
+  @@map("approval_logs")
+}
+
+model RepairOrder {
+  id             String            @id @default(uuid())
+  propertyId     String            @map("property_id")
+  companyId      String?           @map("company_id")
+  requesterId    String            @map("requester_id")
+  title          String
+  description    String
+  category       String?
+  priority       RepairPriority    @default(normal)
+  status         RepairOrderStatus @default(submitted)
+  visitAreaId    String?           @map("visit_area_id")
+  locationText   String            @map("location_text")
+  supervisorId   String?           @map("supervisor_id")
+  assignedToId   String?           @map("assigned_to_id")
+  submittedAt    DateTime          @default(now()) @map("submitted_at")
+  assignedAt     DateTime?         @map("assigned_at")
+  acceptedAt     DateTime?         @map("accepted_at")
+  startedAt      DateTime?         @map("started_at")
+  completedAt    DateTime?         @map("completed_at")
+  confirmedAt    DateTime?         @map("confirmed_at")
+  extraData      Json              @default("{}") @map("extra_data")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  property    Property      @relation(fields: [propertyId], references: [id])
+  company     Company?      @relation(fields: [companyId], references: [id])
+  requester   User          @relation("RepairRequester", fields: [requesterId], references: [id])
+  visitArea   VisitArea?    @relation(fields: [visitAreaId], references: [id])
+  supervisor  User?         @relation("RepairSupervisor", fields: [supervisorId], references: [id])
+  assignedTo  User?         @relation("RepairAssignedTo", fields: [assignedToId], references: [id])
+  assignments RepairOrderAssignment[]
+  logs        RepairOrderLog[]
+
+  @@index([propertyId, status])
+  @@index([assignedToId, status])
+  @@index([supervisorId, status])
+  @@index([requesterId])
+  @@map("repair_orders")
+}
+
+model RepairOrderAssignment {
+  id            String                 @id @default(uuid())
+  repairOrderId String                 @map("repair_order_id")
+  assignedById  String                 @map("assigned_by_id")
+  assignedToId  String                 @map("assigned_to_id")
+  action        RepairAssignmentAction @default(assign)
+  remark        String?
+  createdAt     DateTime               @default(now()) @map("created_at")
+
+  repairOrder RepairOrder @relation(fields: [repairOrderId], references: [id], onDelete: Cascade)
+  assignedBy  User        @relation("RepairAssignedBy", fields: [assignedById], references: [id])
+  assignedTo  User        @relation("RepairAssignedTo", fields: [assignedToId], references: [id])
+
+  @@index([repairOrderId])
+  @@index([assignedToId])
+  @@map("repair_order_assignments")
+}
+
+model RepairOrderLog {
+  id            String   @id @default(uuid())
+  repairOrderId String   @map("repair_order_id")
+  operatorId    String   @map("operator_id")
+  beforeStatus  String?  @map("before_status")
+  afterStatus   String   @map("after_status")
+  action        String
+  remark        String?
+  extraData     Json     @default("{}") @map("extra_data")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  repairOrder RepairOrder @relation(fields: [repairOrderId], references: [id], onDelete: Cascade)
+  operator    User        @relation(fields: [operatorId], references: [id])
+
+  @@index([repairOrderId])
+  @@index([operatorId])
+  @@map("repair_order_logs")
+}
+
+model PatrolPoint {
+  id           String       @id @default(uuid())
+  propertyId   String       @map("property_id")
+  name         String
+  nfcTagId     String       @unique @map("nfc_tag_id")
+  locationText String       @map("location_text")
+  status       EntityStatus @default(active)
+  extraData    Json         @default("{}") @map("extra_data")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  property    Property           @relation(fields: [propertyId], references: [id])
+  routePoints PatrolRoutePoint[]
+  records     PatrolRecord[]
+
+  @@index([propertyId])
+  @@map("patrol_points")
+}
+
+model PatrolRoute {
+  id         String          @id @default(uuid())
+  propertyId String          @map("property_id")
+  name       String
+  mode       PatrolRouteMode @default(fixed)
+  status     EntityStatus    @default(active)
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+
+  property Property           @relation(fields: [propertyId], references: [id])
+  points   PatrolRoutePoint[]
+  plans    PatrolPlan[]
+  tasks    PatrolTask[]
+
+  @@index([propertyId])
+  @@map("patrol_routes")
+}
+
+model PatrolRoutePoint {
+  id            String @id @default(uuid())
+  patrolRouteId String @map("patrol_route_id")
+  patrolPointId String @map("patrol_point_id")
+  sortOrder     Int    @default(0) @map("sort_order")
+  required      Boolean @default(true)
+
+  route PatrolRoute @relation(fields: [patrolRouteId], references: [id], onDelete: Cascade)
+  point PatrolPoint @relation(fields: [patrolPointId], references: [id], onDelete: Cascade)
+
+  @@unique([patrolRouteId, patrolPointId])
+  @@index([patrolPointId])
+  @@map("patrol_route_points")
+}
+
+model PatrolPlan {
+  id            String              @id @default(uuid())
+  propertyId    String              @map("property_id")
+  name          String
+  routeMode     PatrolRouteMode     @default(fixed) @map("route_mode")
+  routeId       String?             @map("route_id")
+  frequency     PatrolPlanFrequency @default(daily)
+  startTime     String              @map("start_time")
+  endTime       String              @map("end_time")
+  assignedRole  UserRole?           @map("assigned_role")
+  assignedUserId String?            @map("assigned_user_id")
+  randomPointCount Int?             @map("random_point_count")
+  status        EntityStatus        @default(active)
+  extraData     Json                @default("{}") @map("extra_data")
+  createdAt     DateTime            @default(now()) @map("created_at")
+  updatedAt     DateTime            @updatedAt @map("updated_at")
+
+  property     Property      @relation(fields: [propertyId], references: [id])
+  route        PatrolRoute?  @relation(fields: [routeId], references: [id])
+  assignedUser User?         @relation(fields: [assignedUserId], references: [id])
+  tasks        PatrolTask[]
+
+  @@index([propertyId, status])
+  @@index([assignedUserId])
+  @@map("patrol_plans")
+}
+
+model PatrolTask {
+  id             String           @id @default(uuid())
+  propertyId     String           @map("property_id")
+  planId         String?          @map("plan_id")
+  routeId        String?          @map("route_id")
+  assignedToId   String           @map("assigned_to_id")
+  taskDate       DateTime         @map("task_date")
+  startAt        DateTime         @map("start_at")
+  deadlineAt     DateTime         @map("deadline_at")
+  startedAt      DateTime?        @map("started_at")
+  completedAt    DateTime?        @map("completed_at")
+  status         PatrolTaskStatus @default(pending)
+  requiredPointIds Json           @default("[]") @map("required_point_ids")
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  plan       PatrolPlan?    @relation(fields: [planId], references: [id])
+  route      PatrolRoute?   @relation(fields: [routeId], references: [id])
+  assignedTo User           @relation(fields: [assignedToId], references: [id])
+  records    PatrolRecord[]
+  exceptions PatrolException[]
+
+  @@index([propertyId, status])
+  @@index([assignedToId, status])
+  @@map("patrol_tasks")
+}
+
+model PatrolRecord {
+  id          String             @id @default(uuid())
+  taskId      String             @map("task_id")
+  pointId     String             @map("point_id")
+  scannedById String             @map("scanned_by_id")
+  scannedAt   DateTime           @default(now()) @map("scanned_at")
+  result      PatrolRecordResult @default(normal)
+  remark      String?
+  checkResult Json               @default("{}") @map("check_result")
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  task      PatrolTask  @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  point     PatrolPoint @relation(fields: [pointId], references: [id])
+  scannedBy User        @relation(fields: [scannedById], references: [id])
+
+  @@unique([taskId, pointId])
+  @@index([scannedById])
+  @@map("patrol_records")
+}
+
+model PatrolException {
+  id        String   @id @default(uuid())
+  taskId    String   @map("task_id")
+  title     String
+  remark    String?
+  extraData Json     @default("{}") @map("extra_data")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  task PatrolTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+  @@map("patrol_exceptions")
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  propertyId String   @map("property_id")
+  userId     String   @map("user_id")
+  title      String
+  content    String
+  channel    String   @default("in_app")
+  bizType    String   @map("biz_type")
+  bizId      String   @map("biz_id")
+  readAt     DateTime? @map("read_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  property Property @relation(fields: [propertyId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+
+  @@index([propertyId, userId])
+  @@index([bizType, bizId])
+  @@map("notifications")
+}

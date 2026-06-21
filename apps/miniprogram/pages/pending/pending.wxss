@@ -1,0 +1,67 @@
+.visitor-card {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(31, 41, 51, 0.08);
+}
+
+.visitor-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.visitor-main {
+  display: flex;
+  margin-bottom: 26rpx;
+}
+
+.visitor-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  margin-right: 24rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e6f1ff, #cfe4ff);
+  position: relative;
+}
+
+.visitor-avatar::before {
+  content: "";
+  position: absolute;
+  left: 36rpx;
+  top: 22rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #78a9f2;
+}
+
+.visitor-avatar::after {
+  content: "";
+  position: absolute;
+  left: 24rpx;
+  bottom: 20rpx;
+  width: 64rpx;
+  height: 38rpx;
+  border-radius: 40rpx 40rpx 12rpx 12rpx;
+  background: #78a9f2;
+}
+
+.visitor-info {
+  flex: 1;
+}
+
+.visitor-name {
+  margin-bottom: 14rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.visitor-line {
+  margin-top: 8rpx;
+  color: #596675;
+  font-size: 25rpx;
+  line-height: 1.45;
+}

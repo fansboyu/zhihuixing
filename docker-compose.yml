@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smart-property-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smart_property
+    volumes:
+      - smart_property_pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: smart-property-api
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/smart_property?schema=public
+      JWT_SECRET: local-dev-secret-change-me
+      PORT: 3000
+      QR_CODE_BASE_URL: smart-property://visitor-pass
+      RUN_SEED: "true"
+    ports:
+      - "3100:3000"
+
+volumes:
+  smart_property_pgdata:

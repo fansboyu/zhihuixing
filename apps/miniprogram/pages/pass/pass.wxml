@@ -1,0 +1,11 @@
+<view class="page">
+  <view wx:if="{{pass}}" class="card" style="text-align:center">
+    <view class="menu-title">{{pass.application.hostCompany.name}}</view>
+    <image src="{{pass.qrCodeDataUrl}}" mode="widthFix" style="width:420rpx;margin:36rpx auto;" />
+    <view class="muted">访客：{{pass.application.visitorName}}</view>
+    <view class="muted">地点：{{pass.application.visitPlaceText}}</view>
+    <view class="muted">有效期至：{{validUntilText}}</view>
+  </view>
+  <view wx:else class="card muted">暂无可展示的访客二维码</view>
+</view>
+<login-sheet id="loginSheet" />

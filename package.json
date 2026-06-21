@@ -1,0 +1,15 @@
+{
+  "name": "smart-property-management",
+  "private": true,
+  "workspaces": [
+    "apps/api"
+  ],
+  "scripts": {
+    "api:dev": "npm run dev -w apps/api",
+    "api:build": "npm run build -w apps/api",
+    "api:lint": "npm run lint -w apps/api",
+    "api:prisma:generate": "npm run prisma:generate -w apps/api",
+    "api:prisma:migrate": "npm run prisma:migrate -w apps/api",
+    "api:prisma:seed": "npm run prisma:seed -w apps/api"
+  }
+}

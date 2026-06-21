@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="repair-stats">
+    <block wx:for="{{stats}}" wx:key="label">
+      <view class="repair-stat-card">
+        <image class="repair-stat-icon" src="{{item.iconPath}}" mode="aspectFit" />
+        <view>
+          <view class="repair-stat-label">{{item.label}}</view>
+          <view class="repair-stat-value {{item.tone}}">{{item.value}}</view>
+          <view class="muted">{{item.desc}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="tabs">
+    <view class="tab-item active">待派单</view>
+    <view class="tab-item">已派单</view>
+    <view class="tab-item">处理中</view>
+    <view class="tab-item">已完成</view>
+  </view>
+
+  <view class="filter-row">
+    <view>全部楼栋 ▾</view>
+    <view>筛选 ▾</view>
+  </view>
+
+  <block wx:for="{{orders}}" wx:key="id">
+    <view class="repair-card">
+      <view class="repair-card-head">
+        <view class="repair-title-wrap">
+          <image class="repair-icon" src="/assets/icons/repairCreate.png" mode="aspectFit" />
+          <view class="repair-title">{{item.title}}</view>
+        </view>
+        <view class="status-tag {{item.priorityTone}}">{{item.priorityText}}</view>
+      </view>
+      <view class="repair-line">位置：{{item.locationText}}</view>
+      <view class="repair-line">类型：{{item.category || '照明'}}</view>
+      <view class="repair-line">报修人：{{item.requesterName}}</view>
+      <view class="repair-line">提交时间：{{item.submittedAtText}}</view>
+      <view class="repair-line">描述：{{item.description}}</view>
+
+      <view class="flow-steps">
+        <block wx:for="{{flowSteps}}" wx:key="label">
+          <view class="flow-step {{item.active ? 'active' : ''}}">
+            <view class="flow-dot">{{item.index}}</view>
+            <view class="flow-label">{{item.label}}</view>
+          </view>
+        </block>
+      </view>
+
+      <view class="row">
+        <button class="button secondary">查看详情</button>
+        <button class="button">{{primaryButtonText}}</button>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{!orders.length}}" class="card">
+    <view class="menu-title">暂无工单</view>
+    <view class="menu-desc">后端报修接口已接入，产生工单后会在这里展示。</view>
+  </view>
+</view>
+<login-sheet id="loginSheet" />

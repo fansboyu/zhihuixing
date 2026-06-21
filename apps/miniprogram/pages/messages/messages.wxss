@@ -1,0 +1,15 @@
+.message-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.message-type {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: #edf5ff;
+  color: #1677ff;
+  font-size: 24rpx;
+  font-weight: 700;
+}

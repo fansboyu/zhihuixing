@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="card">
+    <view class="menu-title">{{config.title}}</view>
+    <view class="menu-desc">只展示当前身份需要处理的任务</view>
+  </view>
+
+  <view class="section-title">待处理</view>
+  <block wx:for="{{primaryActions}}" wx:key="key">
+    <view class="card menu-card {{item.disabled ? 'disabled' : ''}}" data-key="{{item.key}}" bindtap="onActionTap">
+      <image class="menu-icon-img" src="{{item.iconPath}}" mode="aspectFit" />
+      <view>
+        <view class="menu-title">{{item.title}}</view>
+        <view class="menu-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="section-title">任务说明</view>
+  <view class="card">
+    <block wx:for="{{tips}}" wx:key="text">
+      <view class="tip-line">{{item.text}}</view>
+    </block>
+  </view>
+</view>
+<login-sheet id="loginSheet" />

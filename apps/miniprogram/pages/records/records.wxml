@@ -1,0 +1,14 @@
+<view class="page">
+  <block wx:for="{{applications}}" wx:key="id">
+    <view class="card">
+      <view class="menu-title">{{item.visitorCompanyName || item.hostCompany.name}}</view>
+      <view class="muted">访问人：{{item.visitorName}}</view>
+      <view class="muted">手机号码：{{item.visitorPhone}}</view>
+      <view class="muted">访问地点：{{item.visitPlaceText}}</view>
+      <view class="muted">访问时间：{{item.visitStartTimeText}}</view>
+      <view class="status">状态：{{item.statusText}}</view>
+    </view>
+  </block>
+  <view wx:if="{{!applications.length}}" class="card muted">暂无访问记录</view>
+</view>
+<login-sheet id="loginSheet" />

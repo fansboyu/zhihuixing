@@ -1,0 +1,56 @@
+<view class="page safe-bottom">
+  <view class="top-summary">
+    <view class="summary-title">丽宝广场办公楼访客</view>
+    <view class="summary-grid">
+      <view>
+        <view class="summary-label">今日访客</view>
+        <view class="summary-value">18人</view>
+      </view>
+      <view>
+        <view class="summary-label">待审批</view>
+        <view class="summary-value">{{applications.length}}条</view>
+      </view>
+      <view>
+        <view class="summary-label">已到访</view>
+        <view class="summary-value">12人</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:24rpx"></view>
+  <view class="tabs">
+    <view class="tab-item active">待审批</view>
+    <view class="tab-item">已通过</view>
+    <view class="tab-item">已到访</view>
+    <view class="tab-item">已拒绝</view>
+  </view>
+
+  <block wx:for="{{applications}}" wx:key="id">
+    <view class="visitor-card">
+      <view class="visitor-card-head">
+        <view class="status-tag pending">待审核</view>
+        <view class="muted">申请时间：{{item.applyTimeText}}</view>
+      </view>
+      <view class="visitor-main">
+        <view class="visitor-avatar"></view>
+        <view class="visitor-info">
+          <view class="visitor-name">{{item.visitorName}}</view>
+          <view class="visitor-line">手机号：{{item.visitorPhone}}</view>
+          <view class="visitor-line">访客公司：{{item.visitorCompanyName || '-'}}</view>
+          <view class="visitor-line">拜访公司：{{item.hostCompany.name}}</view>
+          <view class="visitor-line">访问时间：{{item.visitStartTimeText}} - {{item.visitEndTimeText}}</view>
+          <view class="visitor-line">访问地点：{{item.visitPlaceText}}</view>
+          <view class="visitor-line">访问事由：{{item.visitReason || '-'}}</view>
+        </view>
+      </view>
+      <view class="row">
+        <button class="button" data-id="{{item.id}}" bindtap="approve">通过</button>
+        <button class="button danger" data-id="{{item.id}}" bindtap="reject">拒绝</button>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{!applications.length}}" class="card muted">还没有待审核申请</view>
+  <view class="fixed-bottom-action" bindtap="goScan">扫码核销</view>
+</view>
+<login-sheet id="loginSheet" />

@@ -1,0 +1,14 @@
+<view class="page">
+  <block wx:for="{{checkins}}" wx:key="id">
+    <view class="card">
+      <view class="menu-title">{{item.application.visitorCompanyName || item.application.hostCompany.name}}</view>
+      <view class="muted">访问人：{{item.application.visitorName}}</view>
+      <view class="muted">手机号码：{{item.application.visitorPhone}}</view>
+      <view class="muted">访问地点：{{item.application.visitPlaceText}}</view>
+      <view class="muted">核销时间：{{item.checkedAtText}}</view>
+      <view class="status">已到访</view>
+    </view>
+  </block>
+  <view wx:if="{{!checkins.length}}" class="card muted">暂无核销记录</view>
+</view>
+<login-sheet id="loginSheet" />

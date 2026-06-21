@@ -1,0 +1,37 @@
+<view class="white-page">
+  <view class="profile-banner"></view>
+  <view class="card profile-card">
+    <view class="avatar">我</view>
+    <view class="profile-info">
+      <view class="menu-title">{{user.nickname || '-'}}</view>
+      <view class="menu-desc">手机号：{{user.phone || '-'}}</view>
+      <view class="menu-desc">当前身份：{{roleName}}</view>
+    </view>
+  </view>
+
+  <view class="card profile-section">
+    <view class="section-title">测试身份</view>
+    <view class="profile-grid">
+      <block wx:for="{{profileButtons}}" wx:key="key">
+        <button class="profile-button" data-profile="{{item.key}}" bindtap="switchProfile">{{item.name}}</button>
+      </block>
+    </view>
+  </view>
+
+  <view class="card menu-card profile-section">
+    <image class="menu-icon-img" src="/assets/icons/contactSupport.png" mode="aspectFit" />
+    <view>
+      <view class="menu-title">联系工作人员</view>
+      <view class="menu-desc">物业前台与系统支持</view>
+    </view>
+  </view>
+
+  <view class="card menu-card profile-section">
+    <image class="menu-icon-img" src="/assets/icons/privacyGuide.png" mode="aspectFit" />
+    <view>
+      <view class="menu-title">隐私保护指南</view>
+      <view class="menu-desc">访客信息仅用于通行登记</view>
+    </view>
+  </view>
+</view>
+<login-sheet id="loginSheet" />

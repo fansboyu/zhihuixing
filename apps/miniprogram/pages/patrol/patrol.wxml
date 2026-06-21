@@ -1,0 +1,48 @@
+<view class="page safe-bottom">
+  <view class="patrol-hero">
+    <view>
+      <view class="patrol-title">{{taskTitle}}</view>
+      <view class="patrol-time">22:00 - 23:00</view>
+      <view class="patrol-user">指定人员：{{user.nickname || user.phone || '前台保安'}}</view>
+    </view>
+    <view class="patrol-progress-text">已完成 {{completedCount}}/{{points.length}}</view>
+    <view class="patrol-progress-label">巡检进度 {{progressPercent}}%</view>
+    <view class="patrol-bar">
+      <view class="patrol-bar-inner" style="width: {{progressPercent}}%;"></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="section-title">巡检路线</view>
+      <view class="card-more">路线说明</view>
+    </view>
+    <block wx:for="{{points}}" wx:key="name">
+      <view class="patrol-point">
+        <view class="point-index {{item.statusClass}}">{{index + 1}}</view>
+        <view class="point-icon-wrap {{item.statusClass}}">
+          <image class="point-icon" src="{{item.iconPath}}" mode="aspectFit" />
+        </view>
+        <view class="point-main">
+          <view class="point-name">{{item.name}}</view>
+          <view class="point-status {{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+        <view class="point-action">{{item.action}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="exception-card">
+    <view class="exception-title">异常上报</view>
+    <view class="exception-row">
+      <view>
+        <view class="activity-title">消防通道照明异常</view>
+        <view class="activity-desc">上报时间：22:07</view>
+      </view>
+      <view class="status-tag danger">异常</view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom-action" bindtap="scanNfc">NFC 打卡</view>
+</view>
+<login-sheet id="loginSheet" />

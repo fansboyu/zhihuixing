@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="card">
+    <button class="button" bindtap="scan">扫码核销</button>
+  </view>
+  <view class="card">
+    <view class="field">
+      <view class="label">手动输入 Token</view>
+      <textarea value="{{token}}" bindinput="onTokenInput" placeholder="扫码异常时可粘贴二维码 token" />
+    </view>
+    <button class="button secondary" bindtap="submitToken">手动核销</button>
+  </view>
+  <view wx:if="{{result}}" class="card">
+    <view class="menu-title">核销成功</view>
+    <view class="muted">访客：{{result.application.visitorName}}</view>
+    <view class="muted">公司：{{result.application.visitorCompanyName}}</view>
+    <view class="muted">地点：{{result.application.visitPlaceText}}</view>
+  </view>
+</view>
+<login-sheet id="loginSheet" />

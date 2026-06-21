@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="card">
+    <view class="menu-title">消息中心</view>
+    <view class="menu-desc">访客、报修、巡检通知会统一汇总在这里</view>
+  </view>
+
+  <block wx:for="{{messages}}" wx:key="title">
+    <view class="card">
+      <view class="message-head">
+        <view class="message-type">{{item.type}}</view>
+        <view class="muted">{{item.time}}</view>
+      </view>
+      <view class="menu-title">{{item.title}}</view>
+      <view class="menu-desc">{{item.content}}</view>
+    </view>
+  </block>
+</view>
+<login-sheet id="loginSheet" />

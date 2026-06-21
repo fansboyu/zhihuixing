@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <view class="label">访客姓名</view>
+      <input value="{{form.visitorName}}" data-key="visitorName" bindinput="onInput" placeholder="请输入访客姓名" />
+    </view>
+    <view class="field">
+      <view class="label">访客手机号</view>
+      <input value="{{form.visitorPhone}}" data-key="visitorPhone" bindinput="onInput" placeholder="请输入手机号" type="number" />
+    </view>
+    <view class="field">
+      <view class="label">访客公司</view>
+      <input value="{{form.visitorCompanyName}}" data-key="visitorCompanyName" bindinput="onInput" placeholder="请输入访客公司" />
+    </view>
+    <view class="field">
+      <view class="label">被访公司</view>
+      <picker range="{{companies}}" range-key="name" bindchange="onCompanyChange">
+        <view>{{selectedCompany.name || '请选择被访公司'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">访问区域</view>
+      <picker range="{{visitAreas}}" range-key="name" bindchange="onAreaChange">
+        <view>{{selectedArea.name || '请选择访问区域'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">访问地点</view>
+      <input value="{{form.visitPlaceText}}" data-key="visitPlaceText" bindinput="onInput" placeholder="如：5号楼 7层" />
+    </view>
+    <view class="field">
+      <view class="label">拜访人</view>
+      <input value="{{form.hostName}}" data-key="hostName" bindinput="onInput" placeholder="请输入拜访人" />
+    </view>
+    <view class="field">
+      <view class="label">访问开始时间</view>
+      <input value="{{form.visitStartTime}}" data-key="visitStartTime" bindinput="onInput" placeholder="2026-06-20T09:00:00.000Z" />
+    </view>
+    <view class="field">
+      <view class="label">访问结束时间</view>
+      <input value="{{form.visitEndTime}}" data-key="visitEndTime" bindinput="onInput" placeholder="2026-06-20T12:00:00.000Z" />
+    </view>
+    <view class="field">
+      <view class="label">访问事由</view>
+      <textarea value="{{form.visitReason}}" data-key="visitReason" bindinput="onInput" placeholder="请输入访问事由" />
+    </view>
+    <button class="button" loading="{{submitting}}" bindtap="submit">提交申请</button>
+  </view>
+</view>
+<login-sheet id="loginSheet" />

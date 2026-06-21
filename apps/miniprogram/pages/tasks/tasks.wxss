@@ -1,0 +1,14 @@
+.disabled {
+  opacity: 0.55;
+}
+
+.tip-line {
+  padding: 14rpx 0;
+  color: #596675;
+  font-size: 27rpx;
+  border-bottom: 1rpx solid #eef1f5;
+}
+
+.tip-line:last-child {
+  border-bottom: 0;
+}

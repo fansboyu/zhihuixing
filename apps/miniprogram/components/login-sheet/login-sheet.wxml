@@ -1,0 +1,23 @@
+<view wx:if="{{visible}}" class="login-mask" catchtap="close">
+  <view class="login-panel" catchtap="noop">
+    <view class="login-grabber"></view>
+    <view class="login-title">登录智慧星物业</view>
+    <view class="login-desc">请授权手机号，用于识别访客、审批、前台核销和工单处理身份。</view>
+
+    <button
+      class="phone-button"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onGetPhoneNumber"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      手机号快捷登录
+    </button>
+
+    <button class="dev-button" bindtap="onDevLogin" loading="{{loading}}" disabled="{{loading}}">
+      开发环境登录
+    </button>
+
+    <view class="privacy-text">手机号仅用于本物业系统身份认证和业务通知。</view>
+  </view>
+</view>
